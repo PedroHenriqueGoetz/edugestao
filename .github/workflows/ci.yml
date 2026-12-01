@@ -1,0 +1,44 @@
+
+name: Qualidade de Software - CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Executar testes unitarios e integracao
+        run: npm test
+
+      - name: Executar testes Cypress
+        run: npx start-server-and-test start http://localhost:3004 cypress:run
+
+      - name: Executar smoke test
+        run: npx start-server-and-test start http://localhost:3004 smoke
+
+      - name: Salvar evidencias de falhas
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidencias-cypress
+          path: cypress/screenshots
+          if-no-files-found: ignore

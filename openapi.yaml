@@ -1,0 +1,131 @@
+
+openapi: 3.0.3
+
+info:
+  title: EduGestão Cloud API
+  version: 1.0.0
+  description: API de gerenciamento de notas acadêmicas
+
+servers:
+  - url: http://localhost:3004
+
+paths:
+  /api/health:
+    get:
+      summary: Verifica disponibilidade do sistema
+      responses:
+        '200':
+          description: Sistema disponível
+
+  /api/alunos/{id}:
+    get:
+      summary: Busca informações de um aluno
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+
+      responses:
+        '200':
+          description: Aluno encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Aluno'
+
+        '404':
+          description: Aluno não encontrado
+
+  /api/notas:
+    post:
+      summary: Realiza lançamento de notas
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Lancamento'
+
+      responses:
+        '201':
+          description: Notas registradas
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Resultado'
+
+        '400':
+          description: Dados inválidos
+
+        '404':
+          description: Aluno não encontrado
+
+        '503':
+          description: Serviço indisponível
+
+components:
+  schemas:
+    Aluno:
+      type: object
+      required:
+        - id
+        - nome
+        - frequenciaPercentual
+      properties:
+        id:
+          type: integer
+        nome:
+          type: string
+        frequenciaPercentual:
+          type: number
+          minimum: 0
+          maximum: 100
+
+    Lancamento:
+      type: object
+      required:
+        - alunoId
+        - nota1
+        - nota2
+      properties:
+        alunoId:
+          type: integer
+        nota1:
+          type: number
+          minimum: 0
+          maximum: 10
+        nota2:
+          type: number
+          minimum: 0
+          maximum: 10
+
+    Resultado:
+      type: object
+      required:
+        - alunoId
+        - nota1
+        - nota2
+        - media
+        - situacao
+      properties:
+        alunoId:
+          type: integer
+        nota1:
+          type: number
+          minimum: 0
+          maximum: 10
+        nota2:
+          type: number
+          minimum: 0
+          maximum: 10
+        media:
+          type: number
+          minimum: 0
+          maximum: 10
+        situacao:
+          type: string
+          enum:
+            - Aprovado
+            - Reprovado

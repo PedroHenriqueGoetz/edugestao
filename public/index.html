@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduGestão Cloud</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>EduGestão Cloud</h1>
+        <p>Sistema de gerenciamento acadêmico</p>
+    </header>
+
+    <main>
+        <section class="card">
+            <h2>Lançamento de notas</h2>
+            <p>Selecione o aluno e informe suas avaliações.</p>
+
+            <form id="formNotas">
+
+                <label for="aluno">Aluno</label>
+                <select id="aluno">
+                    <option value="1">Lucas Silva</option>
+                    <option value="2">Maria Santos</option>
+                </select>
+
+                <div class="frequencia">
+                    Frequência:
+                    <strong id="frequencia">--</strong>
+                </div>
+
+                <label for="nota">Avaliação 1 — Peso 4</label>
+                <input type="number" id="nota"
+                    min="0" max="10" step="0.1" required>
+
+                <label for="nota2">Avaliação 2 — Peso 6</label>
+                <input type="number" id="nota2"
+                    min="0" max="10" step="0.1" required>
+
+                <button type="submit" id="salvar">
+                    Salvar notas
+                </button>
+
+            </form>
+
+            <div id="mensagem" role="status"></div>
+        </section>
+
+        <section class="card">
+            <h2>Resultado acadêmico</h2>
+
+            <div class="resultado">
+                <span>Média final</span>
+                <strong id="media">--</strong>
+                <p id="situacao">Aguardando lançamento</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        EduGestão Cloud | Projeto de qualidade de software
+    </footer>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>
